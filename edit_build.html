@@ -1,0 +1,350 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Редактирование сборки — Компьютерный Мир</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            color: #fff;
+        }
+        
+        .header {
+            background: rgba(15, 12, 41, 0.8);
+            backdrop-filter: blur(12px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, #fdbb4d, #ff6b6b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .nav a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            margin: 0 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+        
+        .nav a:hover {
+            background: rgba(253, 187, 77, 0.2);
+            color: #fdbb4d;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+        
+        .edit-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .edit-header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #fff, #fdbb4d);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .edit-form {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 28px;
+            padding: 2rem;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .components-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .component-field {
+            background: rgba(0,0,0,0.3);
+            border-radius: 20px;
+            padding: 1rem;
+        }
+        
+        .component-field label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            margin-bottom: 0.7rem;
+            font-size: 0.9rem;
+            color: #fdbb4d;
+        }
+        
+        .component-field select, .component-field input {
+            width: 100%;
+            padding: 0.7rem;
+            background: rgba(0,0,0,0.6);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 14px;
+            color: #fff;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+        
+        .component-field select:focus, .component-field input:focus {
+            outline: none;
+            border-color: #fdbb4d;
+        }
+        
+        .component-field select option {
+            background: #1a1a2e;
+        }
+        
+        .name-field {
+            margin-bottom: 1rem;
+        }
+        
+        .name-field label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            margin-bottom: 0.7rem;
+            color: #fdbb4d;
+        }
+        
+        .name-field input {
+            width: 100%;
+            padding: 0.8rem;
+            background: rgba(0,0,0,0.6);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 14px;
+            color: #fff;
+            font-size: 1rem;
+        }
+        
+        .price-summary {
+            background: linear-gradient(135deg, rgba(253,187,77,0.1), rgba(255,107,107,0.1));
+            border-radius: 20px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        .price-summary .total {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #fdbb4d;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            text-align: center;
+        }
+        
+        .btn-save {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            color: white;
+        }
+        
+        .btn-cancel {
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+        
+        .btn-save:hover, .btn-cancel:hover {
+            transform: scale(1.02);
+            opacity: 0.9;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 2rem;
+            color: rgba(255,255,255,0.4);
+        }
+        
+        @media (max-width: 900px) {
+            .components-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">🖥️ Компьютерный Мир</div>
+        <div class="nav">
+            <a href="/">🏠 Конфигуратор</a>
+            <a href="/catalog">📦 Каталог</a>
+            <a href="/profile">📦 Мои сборки</a>
+            <a href="/logout">🚪 Выйти</a>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="edit-header">
+            <h1>✏️ Редактирование сборки</h1>
+        </div>
+        
+        <div class="edit-form">
+            <form method="POST" oninput="updateTotal()">
+                <div class="name-field">
+                    <label>📝 Название сборки</label>
+                    <input type="text" name="build_name" value="{{ build.name }}" required>
+                </div>
+                
+                <div class="components-grid">
+                    <div class="component-field">
+                        <label>💻 Процессор (CPU)</label>
+                        <select name="cpu_id" id="cpu" data-type="price" onchange="updateTotal()">
+                            <option value="">Выберите процессор</option>
+                            {% for cpu in cpus %}
+                            <option value="{{ cpu.id }}" data-price="{{ cpu.price }}" {% if build.cpu_id == cpu.id %}selected{% endif %}>{{ cpu.name }} — {{ cpu.price }} ₽</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="component-field">
+                        <label>🔧 Материнская плата</label>
+                        <select name="motherboard_id" id="motherboard" data-type="price" onchange="updateTotal()">
+                            <option value="">Выберите материнскую плату</option>
+                            {% for mb in motherboards %}
+                            <option value="{{ mb.id }}" data-price="{{ mb.price }}" {% if build.motherboard_id == mb.id %}selected{% endif %}>{{ mb.name }} — {{ mb.price }} ₽</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="component-field">
+                        <label>💾 Оперативная память (RAM)</label>
+                        <select name="ram_id" id="ram" data-type="price" onchange="updateTotal()">
+                            <option value="">Выберите ОЗУ</option>
+                            {% for ram in rams %}
+                            <option value="{{ ram.id }}" data-price="{{ ram.price }}" {% if build.ram_id == ram.id %}selected{% endif %}>{{ ram.name }} — {{ ram.price }} ₽</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="component-field">
+                        <label>🎮 Видеокарта (GPU)</label>
+                        <select name="gpu_id" id="gpu" data-type="price" onchange="updateTotal()">
+                            <option value="">Выберите видеокарту</option>
+                            {% for gpu in gpus %}
+                            <option value="{{ gpu.id }}" data-price="{{ gpu.price }}" {% if build.gpu_id == gpu.id %}selected{% endif %}>{{ gpu.name }} — {{ gpu.price }} ₽</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="component-field">
+                        <label>⚡ Блок питания (PSU)</label>
+                        <select name="psu_id" id="psu" data-type="price" onchange="updateTotal()">
+                            <option value="">Выберите блок питания</option>
+                            {% for psu in psus %}
+                            <option value="{{ psu.id }}" data-price="{{ psu.price }}" {% if build.psu_id == psu.id %}selected{% endif %}>{{ psu.name }} — {{ psu.price }} ₽</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="component-field">
+                        <label>💽 Накопитель (SSD/HDD)</label>
+                        <select name="storage_id" id="storage" data-type="price" onchange="updateTotal()">
+                            <option value="">Выберите накопитель</option>
+                            {% for storage in storages %}
+                            <option value="{{ storage.id }}" data-price="{{ storage.price }}" {% if build.storage_id == storage.id %}selected{% endif %}>{{ storage.name }} — {{ storage.price }} ₽</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="component-field">
+                        <label>🖥️ Корпус (Case)</label>
+                        <select name="case_id" id="case" data-type="price" onchange="updateTotal()">
+                            <option value="">Выберите корпус</option>
+                            {% for case in cases %}
+                            <option value="{{ case.id }}" data-price="{{ case.price }}" {% if build.case_id == case.id %}selected{% endif %}>{{ case.name }} — {{ case.price }} ₽</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="component-field">
+                        <label>🌀 Система охлаждения</label>
+                        <select name="cooler_id" id="cooler" data-type="price" onchange="updateTotal()">
+                            <option value="">Не выбрано</option>
+                            {% for cooler in coolers %}
+                            <option value="{{ cooler.id }}" data-price="{{ cooler.price }}" {% if build.cooler_id == cooler.id %}selected{% endif %}>{{ cooler.name }} — {{ cooler.price }} ₽</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="price-summary">
+                    <div>💰 Общая стоимость</div>
+                    <div class="total" id="totalPrice">{{ build.total_price }} ₽</div>
+                </div>
+                
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-save">💾 Сохранить изменения</button>
+                    <a href="/profile" class="btn btn-cancel">❌ Отмена</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>© 2026 Компьютерный Мир — Собери ПК своей мечты</p>
+    </div>
+    
+    <script>
+        function updateTotal() {
+            const selects = ['cpu', 'motherboard', 'ram', 'gpu', 'psu', 'storage', 'case', 'cooler'];
+            let total = 0;
+            
+            selects.forEach(id => {
+                const select = document.getElementById(id);
+                const selected = select.options[select.selectedIndex];
+                if (selected && selected.value) {
+                    const price = parseInt(selected.getAttribute('data-price')) || 0;
+                    total += price;
+                }
+            });
+            
+            document.getElementById('totalPrice').innerHTML = total.toLocaleString() + ' ₽';
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            updateTotal();
+        });
+    </script>
+</body>
+</html>

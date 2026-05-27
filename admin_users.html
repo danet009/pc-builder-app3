@@ -1,0 +1,254 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Управление пользователями — Компьютерный Мир</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            color: #fff;
+        }
+        
+        .header {
+            background: rgba(15, 12, 41, 0.8);
+            backdrop-filter: blur(12px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, #fdbb4d, #ff6b6b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .nav a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            margin: 0 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+        
+        .nav a:hover {
+            background: rgba(253, 187, 77, 0.2);
+            color: #fdbb4d;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #fdbb4d;
+        }
+        
+        .users-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        
+        .users-table th, .users-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .users-table th {
+            background: rgba(253,187,77,0.2);
+            color: #fdbb4d;
+        }
+        
+        .users-table tr:hover {
+            background: rgba(255,255,255,0.05);
+        }
+        
+        .admin-badge {
+            background: #fdbb4d;
+            color: #1a1a2e;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            display: inline-block;
+        }
+        
+        .user-badge {
+            background: rgba(255,255,255,0.2);
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            display: inline-block;
+        }
+        
+        .btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 0.8rem;
+            margin: 0 3px;
+            display: inline-block;
+        }
+        
+        .btn-make-admin {
+            background: #27ae60;
+            color: white;
+        }
+        
+        .btn-remove-admin {
+            background: #e67e22;
+            color: white;
+        }
+        
+        .btn-delete {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        .btn-back {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            padding: 10px 20px;
+            display: inline-block;
+            margin-top: 20px;
+            border-radius: 12px;
+            text-decoration: none;
+        }
+        
+        .btn-back:hover {
+            background: rgba(253,187,77,0.3);
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 2rem;
+            color: rgba(255,255,255,0.4);
+        }
+        
+        .warning {
+            color: #e74c3c;
+            font-size: 0.7rem;
+        }
+        
+        .flash-message {
+            background: rgba(39,174,96,0.3);
+            padding: 10px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        @media (max-width: 768px) {
+            .users-table th, .users-table td {
+                padding: 8px;
+                font-size: 12px;
+            }
+            .btn {
+                padding: 3px 8px;
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">🖥️ Компьютерный Мир</div>
+        <div class="nav">
+            <a href="/">🏠 Конфигуратор</a>
+            <a href="/catalog">📦 Каталог</a>
+            <a href="/profile">📦 Мои сборки</a>
+            <a href="/admin">👑 Админ-панель</a>
+            <a href="/logout">🚪 Выйти</a>
+        </div>
+    </header>
+    
+    <div class="container">
+        <h1>👥 Управление пользователями</h1>
+        
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="flash-message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+        
+        <table class="users-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Имя пользователя</th>
+                    <th>Email</th>
+                    <th>Дата регистрации</th>
+                    <th>Статус</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user.id }}</td>
+                    <td>
+                        {{ user.username }}
+                        {% if user.username == 'admin' %}
+                            <span class="admin-badge">👑 ГЛАВНЫЙ</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ user.email }}</td>
+                    <td>{{ user.created_at.strftime('%d.%m.%Y') if user.created_at else '—' }}</td>
+                    <td>
+                        {% if user.is_admin %}
+                            <span class="admin-badge">👑 Администратор</span>
+                        {% else %}
+                            <span class="user-badge">👤 Пользователь</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if user.username != 'admin' %}
+                            {% if user.is_admin %}
+                                <a href="/admin/toggle_admin/{{ user.id }}" class="btn btn-remove-admin" onclick="return confirm('Снять права администратора с {{ user.username }}?')">🔽 Снять админа</a>
+                            {% else %}
+                                <a href="/admin/toggle_admin/{{ user.id }}" class="btn btn-make-admin" onclick="return confirm('Назначить {{ user.username }} администратором?')">👑 Назначить админом</a>
+                            {% endif %}
+                            {% if user.id != current_user.id %}
+                                <a href="/admin/delete_user/{{ user.id }}" class="btn btn-delete" onclick="return confirm('Удалить пользователя {{ user.username }}? Это действие необратимо!')">🗑️ Удалить</a>
+                            {% endif %}
+                        {% else %}
+                            <span class="warning">⚠️ Недоступно</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <a href="/admin" class="btn-back">← Назад в админ-панель</a>
+    </div>
+    
+    <div class="footer">
+        <p>© 2026 Компьютерный Мир — Администрирование</p>
+    </div>
+</body>
+</html>

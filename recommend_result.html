@@ -1,0 +1,74 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<style>
+    .result-card { max-width: 700px; margin: 0 auto; background: white; border-radius: 10px; box-shadow: 0 0 20px rgba(0,0,0,0.1); overflow: hidden; }
+    .result-header { background: #007bff; color: white; padding: 20px; text-align: center; }
+    .result-header h2 { margin: 0; color: white; }
+    .result-body { padding: 20px; }
+    .component-list { list-style: none; padding: 0; }
+    .component-list li { padding: 15px; margin: 10px 0; background: #f8f9fa; border-radius: 8px; border-left: 4px solid #007bff; }
+    .component-list li strong { display: inline-block; width: 120px; color: #333; }
+    .remaining { text-align: center; font-size: 18px; margin-top: 20px; padding: 15px; background: #e9ecef; border-radius: 8px; }
+    .remaining strong { color: #28a745; font-size: 24px; }
+    .alert { padding: 15px; border-radius: 8px; margin: 20px 0; }
+    .alert-warning { background: #fff3cd; border: 1px solid #ffc107; color: #856404; }
+    .alert-info { background: #d1ecf1; border: 1px solid #bee5eb; color: #0c5460; }
+    .btn-group { text-align: center; margin: 20px 0; }
+    .btn { display: inline-block; padding: 12px 24px; margin: 0 10px; text-decoration: none; border-radius: 5px; }
+    .btn-primary { background: #007bff; color: white; }
+    .btn-secondary { background: #6c757d; color: white; }
+    .btn-primary:hover { background: #0056b3; }
+    .btn-secondary:hover { background: #5a6268; }
+</style>
+
+<div class="result-card">
+    <div class="result-header">
+        <h2>⭐ Рекомендованная сборка</h2>
+        <p>Бюджет: <strong>{{ budget }}₽</strong></p>
+        <p>Цель: 
+            {% if purpose == 'gaming' %}🎮 Игровой ПК
+            {% elif purpose == 'work' %}💼 Рабочая станция
+            {% else %}🔄 Универсальный ПК
+            {% endif %}
+        </p>
+    </div>
+    
+    <div class="result-body">
+        {% if cpu and gpu %}
+            <ul class="component-list">
+                <li><strong>💻 Процессор:</strong> {{ cpu.name }} — {{ cpu.price }}₽</li>
+                <li><strong>🔧 Материнская плата:</strong> 
+                    {% if mobo %}
+                        {{ mobo.name }} — {{ mobo.price }}₽
+                    {% else %}
+                        <span style="color: #dc3545;">Не найдена (подберите совместимую вручную)</span>
+                    {% endif %}
+                </li>
+                <li><strong>🎮 Видеокарта:</strong> {{ gpu.name }} — {{ gpu.price }}₽</li>
+            </ul>
+            
+            <div class="remaining">
+                📦 Остаток бюджета на остальные компоненты<br>
+                <strong>{{ remaining }}₽</strong>
+                <small>(ОЗУ, БП, накопитель, корпус)</small>
+            </div>
+            
+            <div class="alert alert-info">
+                💡 <strong>Что делать дальше?</strong><br>
+                Используйте эти рекомендации как основу. Добавьте совместимые ОЗУ, блок питания, накопитель и корпус в конфигураторе.
+            </div>
+        {% else %}
+            <div class="alert alert-warning">
+                ❌ <strong>Не удалось подобрать сборку</strong><br>
+                Для бюджета <strong>{{ budget }}₽</strong> не найдены подходящие компоненты.<br>
+                Попробуйте увеличить бюджет или изменить цель использования.
+            </div>
+        {% endif %}
+        
+        <div class="btn-group">
+            <a href="{{ url_for('recommend_build') }}" class="btn btn-secondary">🔄 Новая рекомендация</a>
+            <a href="{{ url_for('index') }}" class="btn btn-primary">🎯 Перейти в конфигуратор</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,505 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ item.name }} — Компьютерный Мир</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            color: #fff;
+        }
+        
+        .header {
+            background: rgba(15, 12, 41, 0.8);
+            backdrop-filter: blur(12px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, #fdbb4d, #ff6b6b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .nav a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            margin: 0 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+        
+        .nav a:hover {
+            background: rgba(253, 187, 77, 0.2);
+            color: #fdbb4d;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+        
+        .product-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 32px;
+            padding: 2rem;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .breadcrumb {
+            margin-bottom: 1.5rem;
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.5);
+        }
+        
+        .breadcrumb a {
+            color: #fdbb4d;
+            text-decoration: none;
+        }
+        
+        .product-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .product-title {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff, #fdbb4d);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            max-width: 70%;
+        }
+        
+        .product-price {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #fdbb4d;
+            text-align: right;
+        }
+        
+        .price-update {
+            font-size: 0.7rem;
+            color: rgba(255,255,255,0.4);
+            text-align: right;
+            margin-top: 0.3rem;
+        }
+        
+        .main-specs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+            background: rgba(0,0,0,0.3);
+            border-radius: 20px;
+            padding: 1.5rem;
+        }
+        
+        .main-spec {
+            text-align: center;
+            padding: 0.8rem;
+            background: rgba(253,187,77,0.1);
+            border-radius: 16px;
+        }
+        
+        .main-spec-icon {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .main-spec-label {
+            font-size: 0.7rem;
+            color: rgba(255,255,255,0.5);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .main-spec-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #fdbb4d;
+        }
+        
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.8rem;
+            margin: 2rem 0;
+        }
+        
+        .spec-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem;
+            background: rgba(0,0,0,0.2);
+            border-radius: 12px;
+        }
+        
+        .spec-label {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.6);
+        }
+        
+        .spec-value {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #fff;
+        }
+        
+        .reliability-section {
+            background: linear-gradient(135deg, rgba(39,174,96,0.2), rgba(46,204,113,0.1));
+            border-radius: 20px;
+            padding: 1rem;
+            margin: 1.5rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .reliability-stars {
+            display: flex;
+            gap: 0.3rem;
+        }
+        
+        .star {
+            font-size: 1.5rem;
+            color: #fdbb4d;
+        }
+        
+        .star.empty {
+            color: rgba(255,255,255,0.2);
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #fdbb4d, #ff6b6b);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 20px rgba(253, 187, 77, 0.4);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #fdbb4d;
+            color: #fdbb4d;
+        }
+        
+        .btn-outline:hover {
+            background: #fdbb4d;
+            color: #1a1a2e;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 2rem;
+            color: rgba(255,255,255,0.4);
+        }
+        
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #27ae60;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            animation: slideIn 0.3s ease;
+            z-index: 1000;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @media (max-width: 768px) {
+            .product-title { font-size: 1.3rem; max-width: 100%; }
+            .product-price { font-size: 1.5rem; }
+            .specs-grid { grid-template-columns: 1fr; }
+            .product-header { flex-direction: column; gap: 1rem; }
+            .btn-group { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+    <div class="logo">🖥️ Компьютерный Мир</div>
+    <div class="nav">
+        <a href="/">🏠 Конфигуратор</a>
+        <a href="/catalog">📦 Каталог</a>
+        {% if current_user.is_authenticated %}
+            <a href="/profile">📦 Мои сборки</a>
+            <a href="/logout">🚪 Выйти</a>
+        {% else %}
+            <a href="/login">🔐 Вход</a>
+            <a href="/register">📝 Регистрация</a>
+        {% endif %}
+    </div>
+</header>
+    
+    <div class="container">
+        <div class="product-card">
+            <div class="breadcrumb">
+                <a href="/">Главная</a> / 
+                <a href="/catalog">Каталог</a> / 
+                {% if category == 'cpu' %}Процессоры
+                {% elif category == 'motherboard' %}Материнские платы
+                {% elif category == 'ram' %}Оперативная память
+                {% elif category == 'gpu' %}Видеокарты
+                {% elif category == 'psu' %}Блоки питания
+                {% elif category == 'storage' %}Накопители
+                {% elif category == 'case' %}Корпуса
+                {% else %}Системы охлаждения
+                {% endif %}
+            </div>
+            
+            <div class="product-header">
+                <h1 class="product-title">{{ item.name }}</h1>
+                <div>
+                    <div class="product-price">{{ item.price }} ₽</div>
+                    <div class="price-update">🔄 цена актуальна на {{ now.strftime('%d.%m.%Y') }}</div>
+                </div>
+            </div>
+            
+            <!-- ========== ОСНОВНЫЕ ХАРАКТЕРИСТИКИ ========== -->
+            <div class="main-specs">
+                {% if category == 'cpu' %}
+                    <div class="main-spec"><div class="main-spec-icon">🔌</div><div class="main-spec-label">Сокет</div><div class="main-spec-value">{{ item.socket or 'LGA1700' }}</div></div>
+                    <div class="main-spec"><div class="main-spec-icon">⚡</div><div class="main-spec-label">TDP</div><div class="main-spec-value">{{ item.tdp or '125' }} Вт</div></div>
+                    <div class="main-spec"><div class="main-spec-icon">💻</div><div class="main-spec-label">Ядра/потоки</div><div class="main-spec-value">{% if 'i9' in item.name %}24/32{% elif 'i7' in item.name %}16/24{% elif 'i5' in item.name %}14/20{% elif 'Ryzen 9' in item.name %}16/32{% elif 'Ryzen 7' in item.name %}8/16{% else %}6/12{% endif %}</div></div>
+                
+                {% elif category == 'motherboard' %}
+                    <div class="main-spec"><div class="main-spec-icon">🔌</div><div class="main-spec-label">Сокет</div><div class="main-spec-value">{{ item.socket or 'LGA1700' }}</div></div>
+                    <div class="main-spec"><div class="main-spec-icon">📏</div><div class="main-spec-label">Форм-фактор</div><div class="main-spec-value">{{ item.form_factor or 'ATX' }}</div></div>
+                    <div class="main-spec"><div class="main-spec-icon">💾</div><div class="main-spec-label">Тип ОЗУ</div><div class="main-spec-value">{{ item.ram_type or 'DDR5' }}</div></div>
+                
+                {% elif category == 'ram' %}
+                    <div class="main-spec"><div class="main-spec-icon">💾</div><div class="main-spec-label">Тип</div><div class="main-spec-value">{{ item.ram_type or 'DDR5' }}</div></div>
+                    <div class="main-spec"><div class="main-spec-icon">📊</div><div class="main-spec-label">Объём</div><div class="main-spec-value">{{ item.capacity or '32' }} ГБ</div></div>
+                    <div class="main-spec"><div class="main-spec-icon">⚡</div><div class="main-spec-label">Частота</div><div class="main-spec-value">{% if 'DDR5' in item.ram_type %}6000{% else %}3600{% endif %} МГц</div></div>
+                
+                {% elif category == 'gpu' %}
+                    <div class="main-spec"><div class="main-spec-icon">🎮</div><div class="main-spec-label">Модель</div><div class="main-spec-value">{{ item.chipset or 'RTX 4070' }}</div></div>
+                    <div class="main-spec"><div class="main-spec-icon">⚡</div><div class="main-spec-label">Потребление</div><div class="main-spec-value">{{ item.power_consumption or '220' }} Вт</div></div>
+                    <div class="main-spec"><div class="main-spec-icon">💾</div><div class="main-spec-label">Видеопамять</div><div class="main-spec-value">{% if '4090' in item.name %}24{% elif '4080' in item.name %}16{% elif '4070' in item.name %}12{% elif '4060' in item.name %}8{% elif '7900' in item.name %}20{% else %}12{% endif %} ГБ</div></div>
+                
+                {% elif category == 'psu' %}
+                    <div class="main-spec"><div class="main-spec-icon">⚡</div><div class="main-spec-label">Мощность</div><div class="main-spec-value">{{ item.wattage or '750' }} Вт</div></div>
+                    <div class="main-spec"><div class="main-spec-icon">🏅</div><div class="main-spec-label">Сертификат</div><div class="main-spec-value">{{ item.rating or 'Gold' }}</div></div>
+                    <div class="main-spec"><div class="main-spec-icon">📏</div><div class="main-spec-label">Длина кабелей</div><div class="main-spec-value">650 мм</div></div>
+                
+                {% elif category == 'storage' %}
+                    <div class="main-spec"><div class="main-spec-icon">💽</div><div class="main-spec-label">Тип</div><div class="main-spec-value">{{ item.storage_type or 'SSD' }}</div></div>
+                    <div class="main-spec"><div class="main-spec-icon">📊</div><div class="main-spec-label">Объём</div><div class="main-spec-value">{{ item.capacity or '1000' }} ГБ</div></div>
+                    <div class="main-spec"><div class="main-spec-icon">⚡</div><div class="main-spec-label">Скорость</div><div class="main-spec-value">7000 МБ/с</div></div>
+                
+                {% elif category == 'case' %}
+                    <div class="main-spec"><div class="main-spec-icon">📏</div><div class="main-spec-label">Форм-фактор</div><div class="main-spec-value">{{ item.form_factor or 'ATX' }}</div></div>
+                    <div class="main-spec"><div class="main-spec-icon">📐</div><div class="main-spec-label">Размеры</div><div class="main-spec-value">220 x 490 x 450 мм</div></div>
+                    <div class="main-spec"><div class="main-spec-icon">🌀</div><div class="main-spec-label">Вентиляторы</div><div class="main-spec-value">{{ item.fans_included or '3' }} шт / {{ item.fans_included or '3' }} шт</div></div>
+                
+                {% elif category == 'cooler' %}
+                    <div class="main-spec"><div class="main-spec-icon">🌀</div><div class="main-spec-label">Тип</div><div class="main-spec-value">{{ item.cooler_type or 'Air' }}</div></div>
+                    <div class="main-spec"><div class="main-spec-icon">⚡</div><div class="main-spec-label">TDP</div><div class="main-spec-value">{{ item.tdp or '250' }} Вт</div></div>
+                    <div class="main-spec"><div class="main-spec-icon">🔄</div><div class="main-spec-label">Вентиляторы</div><div class="main-spec-value">{{ item.fan_count or '2' }} шт / {{ item.fan_count or '2' }} шт</div></div>
+                {% endif %}
+            </div>
+            
+            <!-- ========== ДЕТАЛЬНЫЕ ХАРАКТЕРИСТИКИ ========== -->
+            <h3 style="color:#fdbb4d; margin-bottom:1rem;">📋 Детальные характеристики</h3>
+            <div class="specs-grid">
+                {% if category == 'cpu' %}
+                    <div class="spec-row"><span class="spec-label">🔌 Сокет</span><span class="spec-value">{{ item.socket or 'LGA1700' }}</span></div>
+                    <div class="spec-row"><span class="spec-label">⚡ TDP</span><span class="spec-value">{{ item.tdp or '125' }} Вт</span></div>
+                    <div class="spec-row"><span class="spec-label">💻 Количество ядер</span><span class="spec-value">{% if 'i9' in item.name %}24{% elif 'i7' in item.name %}16{% elif 'i5' in item.name %}14{% elif 'Ryzen 9' in item.name %}16{% elif 'Ryzen 7' in item.name %}8{% else %}6{% endif %}</span></div>
+                    <div class="spec-row"><span class="spec-label">🔄 Количество потоков</span><span class="spec-value">{% if 'i9' in item.name %}32{% elif 'i7' in item.name %}24{% elif 'i5' in item.name %}20{% elif 'Ryzen 9' in item.name %}32{% elif 'Ryzen 7' in item.name %}16{% else %}12{% endif %}</span></div>
+                    <div class="spec-row"><span class="spec-label">⚡ Макс. частота</span><span class="spec-value">{% if 'i9' in item.name %}6.0{% elif 'i7' in item.name %}5.6{% elif 'i5' in item.name %}5.3{% else %}4.5{% endif %} ГГц</span></div>
+                    <div class="spec-row"><span class="spec-label">🏭 Техпроцесс</span><span class="spec-value">{% if 'Intel' in item.name %}Intel 7{% else %}TSMC 5nm{% endif %}</span></div>
+                
+                {% elif category == 'motherboard' %}
+                    <div class="spec-row"><span class="spec-label">🔌 Сокет</span><span class="spec-value">{{ item.socket or 'LGA1700' }}</span></div>
+                    <div class="spec-row"><span class="spec-label">📏 Форм-фактор</span><span class="spec-value">{{ item.form_factor or 'ATX' }}</span></div>
+                    <div class="spec-row"><span class="spec-label">💾 Тип ОЗУ</span><span class="spec-value">{{ item.ram_type or 'DDR5' }}</span></div>
+                    <div class="spec-row"><span class="spec-label">🔌 Слоты RAM</span><span class="spec-value">4</span></div>
+                    <div class="spec-row"><span class="spec-label">💾 Макс. объём ОЗУ</span><span class="spec-value">128 ГБ</span></div>
+                    <div class="spec-row"><span class="spec-label">💽 M.2 слоты</span><span class="spec-value">3</span></div>
+                    <div class="spec-row"><span class="spec-label">🌐 Сеть</span><span class="spec-value">2.5Gb Ethernet</span></div>
+                    <div class="spec-row"><span class="spec-label">🎵 Звук</span><span class="spec-value">Realtek ALC1220</span></div>
+                
+                {% elif category == 'ram' %}
+                    <div class="spec-row"><span class="spec-label">💾 Тип памяти</span><span class="spec-value">{{ item.ram_type or 'DDR5' }}</span></div>
+                    <div class="spec-row"><span class="spec-label">📊 Объём</span><span class="spec-value">{{ item.capacity or '32' }} ГБ</span></div>
+                    <div class="spec-row"><span class="spec-label">⚡ Частота</span><span class="spec-value">{% if 'DDR5' in item.ram_type %}6000{% else %}3600{% endif %} МГц</span></div>
+                    <div class="spec-row"><span class="spec-label">⏱️ Тайминги</span><span class="spec-value">CL30</span></div>
+                    <div class="spec-row"><span class="spec-label">🔌 Напряжение</span><span class="spec-value">1.35 В</span></div>
+                    <div class="spec-row"><span class="spec-label">💡 Подсветка</span><span class="spec-value">RGB</span></div>
+                    <div class="spec-row"><span class="spec-label">📏 Профили</span><span class="spec-value">XMP 3.0 / EXPO</span></div>
+                    <div class="spec-row"><span class="spec-label">🌀 Радиатор</span><span class="spec-value">Да</span></div>
+                
+                {% elif category == 'gpu' %}
+                    <div class="spec-row"><span class="spec-label">🎮 Модель</span><span class="spec-value">{{ item.chipset or 'RTX 4070' }}</span></div>
+                    <div class="spec-row"><span class="spec-label">⚡ Потребление</span><span class="spec-value">{{ item.power_consumption or '220' }} Вт</span></div>
+                    <div class="spec-row"><span class="spec-label">🔌 Рек. БП</span><span class="spec-value">{{ item.min_psu_wattage or '650' }} Вт</span></div>
+                    <div class="spec-row"><span class="spec-label">📏 Длина</span><span class="spec-value">{{ item.length or '300' }} мм</span></div>
+                    <div class="spec-row"><span class="spec-label">💾 Видеопамять</span><span class="spec-value">{% if '4090' in item.name %}24{% elif '4080' in item.name %}16{% elif '4070' in item.name %}12{% elif '4060' in item.name %}8{% elif '7900' in item.name %}20{% else %}12{% endif %} ГБ</span></div>
+                    <div class="spec-row"><span class="spec-label">💾 Тип памяти</span><span class="spec-value">GDDR6X</span></div>
+                    <div class="spec-row"><span class="spec-label">🔌 Интерфейс</span><span class="spec-value">PCIe 4.0 x16</span></div>
+                    <div class="spec-row"><span class="spec-label">🔌 Разъёмы питания</span><span class="spec-value">12VHPWR</span></div>
+                    <div class="spec-row"><span class="spec-label">🖥️ Трассировка лучей</span><span class="spec-value">Да</span></div>
+                    <div class="spec-row"><span class="spec-label">🌀 Охлаждение</span><span class="spec-value">3 вентилятора</span></div>
+                    <div class="spec-row"><span class="spec-label">🔌 Видеовыходы</span><span class="spec-value">HDMI, DP</span></div>
+                
+                {% elif category == 'psu' %}
+                    <div class="spec-row"><span class="spec-label">⚡ Мощность</span><span class="spec-value">{{ item.wattage or '750' }} Вт</span></div>
+                    <div class="spec-row"><span class="spec-label">🏅 Сертификат</span><span class="spec-value">{{ item.rating or 'Gold' }}</span></div>
+                    <div class="spec-row"><span class="spec-label">🔌 Модульность</span><span class="spec-value">Полностью модульный</span></div>
+                    <div class="spec-row"><span class="spec-label">📏 Длина кабелей</span><span class="spec-value">650 мм</span></div>
+                    <div class="spec-row"><span class="spec-label">🔌 CPU 4+4 pin</span><span class="spec-value">2 шт</span></div>
+                    <div class="spec-row"><span class="spec-label">🔌 PCIe 6+2 pin</span><span class="spec-value">4 шт</span></div>
+                    <div class="spec-row"><span class="spec-label">💽 SATA разъёмы</span><span class="spec-value">8 шт</span></div>
+                    <div class="spec-row"><span class="spec-label">🌀 Вентилятор</span><span class="spec-value">120 мм</span></div>
+                    <div class="spec-row"><span class="spec-label">🔇 Уровень шума</span><span class="spec-value">25 дБА</span></div>
+                    <div class="spec-row"><span class="spec-label">⚡ Защита</span><span class="spec-value">OVP/OCP/OPP/SCP</span></div>
+                
+                {% elif category == 'storage' %}
+                    <div class="spec-row"><span class="spec-label">💽 Тип</span><span class="spec-value">{{ item.storage_type or 'SSD' }}</span></div>
+                    <div class="spec-row"><span class="spec-label">🔌 Интерфейс</span><span class="spec-value">{{ item.interface or 'NVMe' }}</span></div>
+                    <div class="spec-row"><span class="spec-label">📊 Объём</span><span class="spec-value">{{ item.capacity or '1000' }} ГБ</span></div>
+                    <div class="spec-row"><span class="spec-label">⚡ Чтение</span><span class="spec-value">7000 МБ/с</span></div>
+                    <div class="spec-row"><span class="spec-label">⚡ Запись</span><span class="spec-value">5000 МБ/с</span></div>
+                    <div class="spec-row"><span class="spec-label">💾 Тип памяти</span><span class="spec-value">TLC</span></div>
+                    <div class="spec-row"><span class="spec-label">🔄 Ресурс TBW</span><span class="spec-value">600 TBW</span></div>
+                    <div class="spec-row"><span class="spec-label">📏 Форм-фактор</span><span class="spec-value">M.2 2280</span></div>
+                
+                {% elif category == 'case' %}
+                    <div class="spec-row"><span class="spec-label">📏 Форм-фактор</span><span class="spec-value">{{ item.form_factor or 'ATX' }}</span></div>
+                    <div class="spec-row"><span class="spec-label">📐 Размеры (ШхВхГ)</span><span class="spec-value">220 x 490 x 450 мм</span></div>
+                    <div class="spec-row"><span class="spec-label">🖥️ Макс. длина GPU</span><span class="spec-value">{{ item.max_gpu_length or '400' }} мм</span></div>
+                    <div class="spec-row"><span class="spec-label">🌀 Макс. высота кулера</span><span class="spec-value">{{ item.max_cooler_height or '170' }} мм</span></div>
+                    <div class="spec-row"><span class="spec-label">🌀 Вентиляторы в комплекте</span><span class="spec-value">{{ item.fans_included or '3' }} шт</span></div>
+                    <div class="spec-row"><span class="spec-label">🔇 Уровень шума</span><span class="spec-value">28 дБА</span></div>
+                    <div class="spec-row"><span class="spec-label">🔌 Передняя панель</span><span class="spec-value">USB 3.0, USB-C</span></div>
+                    <div class="spec-row"><span class="spec-label">💡 Подсветка</span><span class="spec-value">ARGB</span></div>
+                    <div class="spec-row"><span class="spec-label">🪟 Стекло</span><span class="spec-value">Да</span></div>
+                
+                {% elif category == 'cooler' %}
+                    <div class="spec-row"><span class="spec-label">🌀 Тип</span><span class="spec-value">{{ item.cooler_type or 'Air' }}</span></div>
+                    <div class="spec-row"><span class="spec-label">🔌 Совместимость</span><span class="spec-value">{{ item.socket or 'Universal' }}</span></div>
+                    <div class="spec-row"><span class="spec-label">⚡ TDP</span><span class="spec-value">{{ item.tdp or '250' }} Вт</span></div>
+                    <div class="spec-row"><span class="spec-label">🌀 Вентиляторы</span><span class="spec-value">{{ item.fan_count or '2' }} шт</span></div>
+                    <div class="spec-row"><span class="spec-label">🔇 Уровень шума</span><span class="spec-value">{% if item.cooler_type == 'Air' %}30{% else %}35{% endif %} дБА</span></div>
+                    <div class="spec-row"><span class="spec-label">⚡ Скорость вращения</span><span class="spec-value">1800 RPM</span></div>
+                    <div class="spec-row"><span class="spec-label">🌬️ Воздушный поток</span><span class="spec-value">80 CFM</span></div>
+                    <div class="spec-row"><span class="spec-label">📏 Габариты</span><span class="spec-value">{% if item.height %}Высота: {{ item.height }} мм{% else %}160 мм{% endif %}</span></div>
+                    <div class="spec-row"><span class="spec-label">💡 Подсветка</span><span class="spec-value">ARGB</span></div>
+                    <div class="spec-row"><span class="spec-label">🔌 Разъём</span><span class="spec-value">4-pin PWM</span></div>
+                {% endif %}
+            </div>
+            
+            <!-- ========== НАДЁЖНОСТЬ ========== -->
+            <div class="reliability-section">
+                <div class="reliability-stars">
+                    {% set rating = item.reliability|default(4.0)|float %}
+                    {% for i in range(1, 6) %}
+                        <span class="star {% if i <= rating|round(0, 'floor') %}★{% else %}☆{% endif %}">{% if i <= rating|round(0, 'floor') %}★{% else %}☆{% endif %}</span>
+                    {% endfor %}
+                    <span style="margin-left: 0.5rem;">{{ rating }}/5</span>
+                </div>
+                <div class="reliability-text">
+                    {% if rating >= 4.5 %}🔥 Отличная надёжность
+                    {% elif rating >= 4.0 %}✅ Хорошая надёжность
+                    {% elif rating >= 3.5 %}👍 Средняя надёжность
+                    {% else %}⚠️ Средняя надёжность
+                    {% endif %}
+                </div>
+            </div>
+            
+            <!-- ========== КНОПКИ ========== -->
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="addToConfigurator()">➕ Добавить в конфигуратор</button>
+                <a href="/catalog" class="btn btn-outline">📦 Вернуться в каталог</a>
+                <a href="/" class="btn btn-outline">🏠 Перейти в конфигуратор</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>© 2026 Компьютерный Мир — Собери ПК своей мечты</p>
+    </div>
+    
+    <script>
+        function addToConfigurator() {
+            fetch('/add_to_configurator', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    category: '{{ category }}',
+                    item_id: {{ item.id }}
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    showToast('✅ Товар добавлен в конфигуратор! Перейдите на главную страницу');
+                }
+            });
+        }
+        
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,352 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сравнение сборок — Компьютерный Мир</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            color: #fff;
+        }
+        
+        .header {
+            background: rgba(15, 12, 41, 0.8);
+            backdrop-filter: blur(12px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, #fdbb4d, #ff6b6b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .nav a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            margin: 0 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+        
+        .nav a:hover {
+            background: rgba(253, 187, 77, 0.2);
+            color: #fdbb4d;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 1rem;
+            color: #fdbb4d;
+            font-size: 2rem;
+        }
+        
+        .subtitle {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: rgba(255,255,255,0.6);
+        }
+        
+        .comparison-table {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 28px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        th {
+            background: rgba(253,187,77,0.2);
+            color: #fdbb4d;
+            font-weight: 600;
+        }
+        
+        .build-header {
+            background: rgba(0,0,0,0.3);
+        }
+        
+        .build-header th {
+            text-align: center;
+            font-size: 1.1rem;
+            background: rgba(253,187,77,0.3);
+        }
+        
+        .component-name {
+            font-weight: 600;
+            color: #fdbb4d;
+        }
+        
+        .price-diff {
+            font-weight: bold;
+        }
+        
+        .price-up {
+            color: #e74c3c;
+        }
+        
+        .price-down {
+            color: #27ae60;
+        }
+        
+        .price-equal {
+            color: rgba(255,255,255,0.5);
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+        
+        .btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #fdbb4d, #ff6b6b);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 20px rgba(253, 187, 77, 0.4);
+        }
+        
+        .btn-secondary {
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 2rem;
+            color: rgba(255,255,255,0.4);
+        }
+        
+        @media (max-width: 768px) {
+            th, td {
+                padding: 8px;
+                font-size: 12px;
+            }
+            .btn-group {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">🖥️ Компьютерный Мир</div>
+        <div class="nav">
+            <a href="/">🏠 Конфигуратор</a>
+            <a href="/catalog">📦 Каталог</a>
+            <a href="/profile">📦 Мои сборки</a>
+            {% if current_user.is_admin %}
+                <a href="/admin">👑 Админ-панель</a>
+            {% endif %}
+            <a href="/logout">🚪 Выйти</a>
+        </div>
+    </header>
+    
+    <div class="container">
+        <h1>📊 Сравнение сборок</h1>
+        <div class="subtitle">{{ build1.name }} vs {{ build2.name }}</div>
+        
+        <div class="comparison-table">
+            <table>
+                <thead>
+                    <tr class="build-header">
+                        <th>Компонент</th>
+                        <th>{{ build1.name }}</th>
+                        <th>{{ build2.name }}</th>
+                        <th>Разница</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="component-name">💻 Процессор</td>
+                        <td>{{ build1.cpu.name if build1.cpu else '—' }}<br><small>{{ build1.cpu.price if build1.cpu else 0 }} ₽</small></td>
+                        <td>{{ build2.cpu.name if build2.cpu else '—' }}<br><small>{{ build2.cpu.price if build2.cpu else 0 }} ₽</small></td>
+                        <td class="price-diff {% if build1.cpu and build2.cpu and build1.cpu.price > build2.cpu.price %}price-up{% elif build1.cpu and build2.cpu and build1.cpu.price < build2.cpu.price %}price-down{% else %}price-equal{% endif %}">
+                            {% if build1.cpu and build2.cpu %}
+                                {% set diff = build1.cpu.price - build2.cpu.price %}
+                                {{ '+' if diff > 0 else '' }}{{ diff }} ₽
+                            {% else %}—{% endif %}
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="component-name">🔧 Материнская плата</td>
+                        <td>{{ build1.motherboard.name if build1.motherboard else '—' }}<br><small>{{ build1.motherboard.price if build1.motherboard else 0 }} ₽</small></td>
+                        <td>{{ build2.motherboard.name if build2.motherboard else '—' }}<br><small>{{ build2.motherboard.price if build2.motherboard else 0 }} ₽</small></td>
+                        <td class="price-diff {% if build1.motherboard and build2.motherboard and build1.motherboard.price > build2.motherboard.price %}price-up{% elif build1.motherboard and build2.motherboard and build1.motherboard.price < build2.motherboard.price %}price-down{% else %}price-equal{% endif %}">
+                            {% if build1.motherboard and build2.motherboard %}
+                                {% set diff = build1.motherboard.price - build2.motherboard.price %}
+                                {{ '+' if diff > 0 else '' }}{{ diff }} ₽
+                            {% else %}—{% endif %}
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="component-name">💾 Оперативная память</td>
+                        <td>{{ build1.ram.name if build1.ram else '—' }}<br><small>{{ build1.ram.price if build1.ram else 0 }} ₽</small></td>
+                        <td>{{ build2.ram.name if build2.ram else '—' }}<br><small>{{ build2.ram.price if build2.ram else 0 }} ₽</small></td>
+                        <td class="price-diff {% if build1.ram and build2.ram and build1.ram.price > build2.ram.price %}price-up{% elif build1.ram and build2.ram and build1.ram.price < build2.ram.price %}price-down{% else %}price-equal{% endif %}">
+                            {% if build1.ram and build2.ram %}
+                                {% set diff = build1.ram.price - build2.ram.price %}
+                                {{ '+' if diff > 0 else '' }}{{ diff }} ₽
+                            {% else %}—{% endif %}
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="component-name">🎮 Видеокарта</td>
+                        <td>{{ build1.gpu.name if build1.gpu else '—' }}<br><small>{{ build1.gpu.price if build1.gpu else 0 }} ₽</small></td>
+                        <td>{{ build2.gpu.name if build2.gpu else '—' }}<br><small>{{ build2.gpu.price if build2.gpu else 0 }} ₽</small></td>
+                        <td class="price-diff {% if build1.gpu and build2.gpu and build1.gpu.price > build2.gpu.price %}price-up{% elif build1.gpu and build2.gpu and build1.gpu.price < build2.gpu.price %}price-down{% else %}price-equal{% endif %}">
+                            {% if build1.gpu and build2.gpu %}
+                                {% set diff = build1.gpu.price - build2.gpu.price %}
+                                {{ '+' if diff > 0 else '' }}{{ diff }} ₽
+                            {% else %}—{% endif %}
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="component-name">⚡ Блок питания</td>
+                        <td>{{ build1.psu.name if build1.psu else '—' }}<br><small>{{ build1.psu.price if build1.psu else 0 }} ₽</small></td>
+                        <td>{{ build2.psu.name if build2.psu else '—' }}<br><small>{{ build2.psu.price if build2.psu else 0 }} ₽</small></td>
+                        <td class="price-diff {% if build1.psu and build2.psu and build1.psu.price > build2.psu.price %}price-up{% elif build1.psu and build2.psu and build1.psu.price < build2.psu.price %}price-down{% else %}price-equal{% endif %}">
+                            {% if build1.psu and build2.psu %}
+                                {% set diff = build1.psu.price - build2.psu.price %}
+                                {{ '+' if diff > 0 else '' }}{{ diff }} ₽
+                            {% else %}—{% endif %}
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="component-name">💽 Накопитель</td>
+                        <td>{{ build1.storage.name if build1.storage else '—' }}<br><small>{{ build1.storage.price if build1.storage else 0 }} ₽</small></td>
+                        <td>{{ build2.storage.name if build2.storage else '—' }}<br><small>{{ build2.storage.price if build2.storage else 0 }} ₽</small></td>
+                        <td class="price-diff {% if build1.storage and build2.storage and build1.storage.price > build2.storage.price %}price-up{% elif build1.storage and build2.storage and build1.storage.price < build2.storage.price %}price-down{% else %}price-equal{% endif %}">
+                            {% if build1.storage and build2.storage %}
+                                {% set diff = build1.storage.price - build2.storage.price %}
+                                {{ '+' if diff > 0 else '' }}{{ diff }} ₽
+                            {% else %}—{% endif %}
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="component-name">🖥️ Корпус</td>
+                        <td>{{ build1.case.name if build1.case else '—' }}<br><small>{{ build1.case.price if build1.case else 0 }} ₽</small></td>
+                        <td>{{ build2.case.name if build2.case else '—' }}<br><small>{{ build2.case.price if build2.case else 0 }} ₽</small></td>
+                        <td class="price-diff {% if build1.case and build2.case and build1.case.price > build2.case.price %}price-up{% elif build1.case and build2.case and build1.case.price < build2.case.price %}price-down{% else %}price-equal{% endif %}">
+                            {% if build1.case and build2.case %}
+                                {% set diff = build1.case.price - build2.case.price %}
+                                {{ '+' if diff > 0 else '' }}{{ diff }} ₽
+                            {% else %}—{% endif %}
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="component-name">🌀 Система охлаждения</td>
+                        <td>{{ build1.cooler.name if build1.cooler else '—' }}<br><small>{{ build1.cooler.price if build1.cooler else 0 }} ₽</small></td>
+                        <td>{{ build2.cooler.name if build2.cooler else '—' }}<br><small>{{ build2.cooler.price if build2.cooler else 0 }} ₽</small></td>
+                        <td class="price-diff {% if build1.cooler and build2.cooler and build1.cooler.price > build2.cooler.price %}price-up{% elif build1.cooler and build2.cooler and build1.cooler.price < build2.cooler.price %}price-down{% else %}price-equal{% endif %}">
+                            {% if build1.cooler and build2.cooler %}
+                                {% set diff = build1.cooler.price - build2.cooler.price %}
+                                {{ '+' if diff > 0 else '' }}{{ diff }} ₽
+                            {% else %}—{% endif %}
+                        </td>
+                    </tr>
+                    
+                    <tr style="background: rgba(253,187,77,0.1); font-weight: bold;">
+                        <td class="component-name">💰 ИТОГО</td>
+                        <td>{{ build1.total_price }} ₽</td>
+                        <td>{{ build2.total_price }} ₽</td>
+                        <td class="price-diff {% if build1.total_price > build2.total_price %}price-up{% elif build1.total_price < build2.total_price %}price-down{% else %}price-equal{% endif %}">
+                            {{ '+' if build1.total_price > build2.total_price else '' }}{{ build1.total_price - build2.total_price }} ₽
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="component-name">⭐ Средняя надёжность</td>
+                        <td>{{ "%.1f"|format(build1.avg_reliability) }} / 5</td>
+                        <td>{{ "%.1f"|format(build2.avg_reliability) }} / 5</td>
+                        <td class="price-diff {% if build1.avg_reliability > build2.avg_reliability %}price-down{% elif build1.avg_reliability < build2.avg_reliability %}price-up{% else %}price-equal{% endif %}">
+                            {{ "+" if build1.avg_reliability > build2.avg_reliability else "" }}{{ "%.1f"|format(build1.avg_reliability - build2.avg_reliability) }}
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="component-name">⚡ Энергопотребление</td>
+                        <td>{{ build1.total_power }} Вт</td>
+                        <td class="{% if build1.total_power < build2.total_power %}price-down{% elif build1.total_power > build2.total_power %}price-up{% endif %}">
+                            {{ build2.total_power }} Вт
+                        </td>
+                        <td class="price-diff {% if build1.total_power < build2.total_power %}price-down{% elif build1.total_power > build2.total_power %}price-up{% else %}price-equal{% endif %}">
+                            {{ '+' if build1.total_power > build2.total_power else '' }}{{ build1.total_power - build2.total_power }} Вт
+                        </td>
+                    </tr>
+                    
+                    <tr class="{% if build1.total_power < build2.total_power %}price-down{% elif build1.total_power > build2.total_power %}price-up{% endif %}">
+                        <td class="component-name">📅 Дата создания</td>
+                        <td>{{ build1.created_at.strftime('%d.%m.%Y %H:%M') }}</td>
+                        <td>{{ build2.created_at.strftime('%d.%m.%Y %H:%M') }}</td>
+                        <td>—</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="btn-group">
+            <a href="/compare_builds" class="btn btn-primary">🔄 Выбрать другие сборки</a>
+            <a href="/profile" class="btn btn-secondary">← Назад в мои сборки</a>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>© 2026 Компьютерный Мир — Собери ПК своей мечты</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,277 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мои сборки — Компьютерный Мир</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            color: #fff;
+        }
+        
+        .header {
+            background: rgba(15, 12, 41, 0.8);
+            backdrop-filter: blur(12px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, #fdbb4d, #ff6b6b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .nav {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .nav a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            margin: 0 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+        
+        .nav a:hover {
+            background: rgba(253, 187, 77, 0.2);
+            color: #fdbb4d;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+        
+        .profile-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .profile-header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #fff, #fdbb4d);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+        
+        .profile-header .user-name {
+            color: rgba(255,255,255,0.6);
+            font-size: 1rem;
+        }
+        
+        .btn-compare {
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+        
+        .btn-compare:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 20px rgba(155, 89, 182, 0.4);
+        }
+        
+        .builds-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .build-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: 0.3s;
+        }
+        
+        .build-card:hover {
+            transform: translateY(-5px);
+            border-color: #fdbb4d;
+        }
+        
+        .build-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #fdbb4d;
+            margin-bottom: 0.5rem;
+        }
+        
+        .build-components {
+            font-size: 0.85rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .build-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #fdbb4d;
+            text-align: center;
+            margin: 1rem 0;
+        }
+        
+        .build-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .build-actions a, .build-actions button {
+            flex: 1;
+            text-align: center;
+            padding: 0.5rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            cursor: pointer;
+            border: none;
+            transition: 0.3s;
+        }
+        
+        .btn-edit {
+            background: rgba(52, 152, 219, 0.8);
+            color: white;
+        }
+        
+        .btn-excel {
+            background: rgba(39, 174, 96, 0.8);
+            color: white;
+        }
+        
+        .btn-delete {
+            background: rgba(231, 76, 60, 0.8);
+            color: white;
+        }
+        
+        .btn-edit:hover, .btn-excel:hover, .btn-delete:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+        
+        .no-builds {
+            text-align: center;
+            padding: 3rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 24px;
+        }
+        
+        .no-builds a {
+            color: #fdbb4d;
+            text-decoration: none;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 2rem;
+            color: rgba(255,255,255,0.4);
+        }
+        
+        @media (max-width: 768px) {
+            .builds-grid { grid-template-columns: 1fr; }
+            .header { flex-direction: column; gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">🖥️ Компьютерный Мир</div>
+        <div class="nav">
+            <a href="/">🏠 Конфигуратор</a>
+            <a href="/catalog">📦 Каталог</a>
+            <a href="/profile">📦 Мои сборки</a>
+            {% if current_user.is_admin %}
+                <a href="/admin">👑 Админ-панель</a>
+            {% endif %}
+            <a href="/logout">🚪 Выйти</a>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="profile-header">
+            <h1>📦 Мои сборки</h1>
+            <div class="user-name">Пользователь: {{ user.username }}</div>
+            <a href="/compare_builds" class="btn-compare">📊 Сравнить сборки</a>
+        </div>
+        
+        {% if builds %}
+        <div class="builds-grid">
+            {% for build in builds %}
+            <div class="build-card">
+                <div class="build-name">{{ build.name }}</div>
+                <div class="build-components">
+                    <strong>💻 Процессор:</strong> {{ build.cpu.name if build.cpu else '—' }}<br>
+                    <strong>🔧 Материнская плата:</strong> {{ build.motherboard.name if build.motherboard else '—' }}<br>
+                    <strong>💾 ОЗУ:</strong> {{ build.ram.name if build.ram else '—' }}<br>
+                    <strong>🎮 Видеокарта:</strong> {{ build.gpu.name if build.gpu else '—' }}<br>
+                    <strong>⚡ Блок питания:</strong> {{ build.psu.name if build.psu else '—' }}<br>
+                    <strong>💽 Накопитель:</strong> {{ build.storage.name if build.storage else '—' }}<br>
+                    <strong>🖥️ Корпус:</strong> {{ build.case.name if build.case else '—' }}<br>
+                    <strong>🌀 Кулер:</strong> {{ build.cooler.name if build.cooler else '—' }}
+                </div>
+                <div class="build-price">{{ build.total_price }} ₽</div>
+                <div class="build-actions">
+                    <a href="/edit_build/{{ build.id }}" class="btn-edit">✏️ Редактировать</a>
+                    <a href="/export_excel/{{ build.id }}" class="btn-excel">📊 Excel</a>
+                    <button onclick="deleteBuild({{ build.id }})" class="btn-delete">🗑️ Удалить</button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="no-builds">
+            <p>😢 У вас пока нет сохранённых сборок</p>
+            <p>Перейдите в <a href="/">конфигуратор</a>, чтобы создать первую сборку</p>
+        </div>
+        {% endif %}
+    </div>
+    
+    <div class="footer">
+        <p>© 2026 Компьютерный Мир — Собери ПК своей мечты</p>
+    </div>
+    
+    <script>
+        function deleteBuild(buildId) {
+            if (confirm('Удалить эту сборку?')) {
+                fetch(`/delete_build/${buildId}`, { method: 'POST' })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.success) location.reload();
+                        else alert('Ошибка при удалении');
+                    });
+            }
+        }
+    </script>
+</body>
+</html>

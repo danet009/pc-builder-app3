@@ -1,0 +1,854 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Компьютерный Мир — Конфигуратор ПК</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', 'Inter', system-ui, sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+        
+        .header {
+            background: rgba(15, 12, 41, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, #fdbb4d, #ff6b6b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .nav {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .nav a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .nav a:hover {
+            background: rgba(253, 187, 77, 0.2);
+            color: #fdbb4d;
+            transform: translateY(-2px);
+        }
+        
+        .builder-container {
+            max-width: 1600px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 2rem;
+            align-items: start;
+        }
+        
+        .components-section {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 28px;
+            padding: 1.5rem;
+            backdrop-filter: blur(5px);
+        }
+        
+        .components-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: #fdbb4d;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .components-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+        
+        .component-card {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .component-card:hover {
+            border-color: #fdbb4d;
+            transform: translateY(-2px);
+        }
+        
+        .component-card label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            margin-bottom: 0.7rem;
+            font-size: 0.9rem;
+            color: #fdbb4d;
+        }
+        
+        .component-card select {
+            width: 100%;
+            padding: 0.7rem;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 14px;
+            color: #fff;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+        
+        .component-card select:focus {
+            outline: none;
+            border-color: #fdbb4d;
+        }
+        
+        .component-card select option {
+            background: #1a1a2e;
+        }
+        
+        .build-summary {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+        
+        .summary-card {
+            background: linear-gradient(135deg, rgba(253, 187, 77, 0.1), rgba(255, 107, 107, 0.1));
+            border: 1px solid rgba(253, 187, 77, 0.3);
+            border-radius: 28px;
+            padding: 1.5rem;
+            backdrop-filter: blur(10px);
+        }
+        
+        .summary-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-align: center;
+            color: #fdbb4d;
+        }
+        
+        .selected-components {
+            margin: 1rem 0;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            max-height: 350px;
+            overflow-y: auto;
+        }
+        
+        .selected-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.85rem;
+        }
+        
+        .selected-item:last-child {
+            border-bottom: none;
+        }
+        
+        .selected-name {
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .selected-price {
+            color: #fdbb4d;
+            font-weight: 600;
+        }
+        
+        .total-row {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid #fdbb4d;
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+        
+        .total-price {
+            color: #fdbb4d;
+        }
+        
+        .compatibility-block {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            border-left: 3px solid #fdbb4d;
+        }
+        
+        .compatibility-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #fdbb4d;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .compatibility-result {
+            font-size: 0.8rem;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .compatibility-result ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .compatibility-result li {
+            padding: 0.5rem;
+            margin: 0.3rem 0;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            font-size: 0.75rem;
+        }
+        
+        .compatibility-success {
+            color: #27ae60;
+            text-align: center;
+            padding: 0.5rem;
+        }
+        
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+        
+        .btn {
+            padding: 0.8rem;
+            border: none;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #fdbb4d, #ff6b6b);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 20px rgba(253, 187, 77, 0.4);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #fdbb4d;
+            color: #fdbb4d;
+        }
+        
+        .btn-outline:hover {
+            background: #fdbb4d;
+            color: #1a1a2e;
+        }
+        
+        .btn-excel {
+            background: transparent;
+            border: 2px solid #27ae60;
+            color: #27ae60;
+        }
+        
+        .btn-excel:hover {
+            background: #27ae60;
+            color: white;
+        }
+        
+        .btn-clear {
+            background: transparent;
+            border: 2px solid #e74c3c;
+            color: #e74c3c;
+        }
+        
+        .btn-clear:hover {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        .login-hint {
+            text-align: center;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 0.5rem;
+        }
+        
+        .login-hint a {
+            color: #fdbb4d;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 2rem;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.8rem;
+        }
+        
+        @media (max-width: 900px) {
+            .builder-container {
+                grid-template-columns: 1fr;
+            }
+            .build-summary {
+                position: static;
+            }
+            .components-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">🖥️ Компьютерный Мир</div>
+        <div class="nav">
+            <a href="/">🏠 Конфигуратор</a>
+            <a href="/catalog">📦 Каталог</a>
+            {% if current_user.is_authenticated %}
+                <a href="/profile">📦 Мои сборки</a>
+                {% if current_user.is_admin %}
+                    <a href="/admin">👑 Админ-панель</a>
+                {% endif %}
+                <a href="/logout">🚪 Выйти</a>
+            {% else %}
+                <a href="/login">🔐 Вход</a>
+                <a href="/register">📝 Регистрация</a>
+            {% endif %}
+        </div>
+    </header>
+    
+    <div class="builder-container">
+        <div class="components-section">
+            <div class="components-title">
+                <span>🔧</span> Выберите комплектующие
+            </div>
+            <div class="components-grid">
+                <div class="component-card">
+                    <label>💻 Процессор (CPU)</label>
+                    <select id="cpu" onchange="updateSelection(); filterCompatible()">
+                        <option value="">Выберите процессор</option>
+                        {% for cpu in cpus %}
+                        <option value="{{ cpu.id }}" data-price="{{ cpu.price }}">{{ cpu.name }} — {{ cpu.price }} ₽</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <div class="component-card">
+                    <label>🔧 Материнская плата</label>
+                    <select id="motherboard" onchange="updateSelection(); filterCompatible()">
+                        <option value="">Выберите материнскую плату</option>
+                        {% for mb in motherboards %}
+                        <option value="{{ mb.id }}" data-price="{{ mb.price }}">{{ mb.name }} — {{ mb.price }} ₽</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <div class="component-card">
+                    <label>💾 Оперативная память (RAM)</label>
+                    <select id="ram" onchange="updateSelection(); filterCompatible()">
+                        <option value="">Выберите ОЗУ</option>
+                        {% for ram in rams %}
+                        <option value="{{ ram.id }}" data-price="{{ ram.price }}">{{ ram.name }} — {{ ram.price }} ₽</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <div class="component-card">
+                    <label>🎮 Видеокарта (GPU)</label>
+                    <select id="gpu" onchange="updateSelection(); filterCompatible()">
+                        <option value="">Выберите видеокарту</option>
+                        {% for gpu in gpus %}
+                        <option value="{{ gpu.id }}" data-price="{{ gpu.price }}">{{ gpu.name }} — {{ gpu.price }} ₽</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <div class="component-card">
+                    <label>⚡ Блок питания (PSU)</label>
+                    <select id="psu" onchange="updateSelection(); filterCompatible()">
+                        <option value="">Выберите блок питания</option>
+                        {% for psu in psus %}
+                        <option value="{{ psu.id }}" data-price="{{ psu.price }}">{{ psu.name }} — {{ psu.price }} ₽</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <div class="component-card">
+                    <label>💽 Накопитель (SSD/HDD)</label>
+                    <select id="storage" onchange="updateSelection()">
+                        <option value="">Выберите накопитель</option>
+                        {% for storage in storages %}
+                        <option value="{{ storage.id }}" data-price="{{ storage.price }}">{{ storage.name }} — {{ storage.price }} ₽</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <div class="component-card">
+                    <label>🖥️ Корпус (Case)</label>
+                    <select id="case" onchange="updateSelection(); filterCompatible()">
+                        <option value="">Выберите корпус</option>
+                        {% for case in cases %}
+                        <option value="{{ case.id }}" data-price="{{ case.price }}">{{ case.name }} — {{ case.price }} ₽</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <div class="component-card">
+                    <label>🌀 Система охлаждения</label>
+                    <select id="cooler" onchange="updateSelection(); filterCompatible()">
+                        <option value="">Не выбрано</option>
+                        {% for cooler in coolers %}
+                        <option value="{{ cooler.id }}" data-price="{{ cooler.price }}">{{ cooler.name }} — {{ cooler.price }} ₽</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+        </div>
+        
+        <div class="build-summary">
+            <div class="summary-card">
+                <div class="summary-title">🖥️ Ваша сборка</div>
+                
+                <div class="selected-components" id="selectedList">
+                    <div class="selected-item">
+                        <span class="selected-name">💻 Процессор:</span>
+                        <span class="selected-price" id="cpuPrice">—</span>
+                    </div>
+                    <div class="selected-item">
+                        <span class="selected-name">🔧 Материнская плата:</span>
+                        <span class="selected-price" id="motherboardPrice">—</span>
+                    </div>
+                    <div class="selected-item">
+                        <span class="selected-name">💾 ОЗУ:</span>
+                        <span class="selected-price" id="ramPrice">—</span>
+                    </div>
+                    <div class="selected-item">
+                        <span class="selected-name">🎮 Видеокарта:</span>
+                        <span class="selected-price" id="gpuPrice">—</span>
+                    </div>
+                    <div class="selected-item">
+                        <span class="selected-name">⚡ Блок питания:</span>
+                        <span class="selected-price" id="psuPrice">—</span>
+                    </div>
+                    <div class="selected-item">
+                        <span class="selected-name">💽 Накопитель:</span>
+                        <span class="selected-price" id="storagePrice">—</span>
+                    </div>
+                    <div class="selected-item">
+                        <span class="selected-name">🖥️ Корпус:</span>
+                        <span class="selected-price" id="casePrice">—</span>
+                    </div>
+                    <div class="selected-item">
+                        <span class="selected-name">🌀 Система охлаждения:</span>
+                        <span class="selected-price" id="coolerPrice">—</span>
+                    </div>
+                </div>
+                
+                <div class="total-row">
+                    <span>💰 Итого:</span>
+                    <span class="total-price" id="totalPrice">0 ₽</span>
+                </div>
+                
+                <div class="compatibility-block" id="compatibilityBlock" style="display: none;">
+                    <div class="compatibility-title">
+                        <span>🔍</span> Результат проверки
+                    </div>
+                    <div class="compatibility-result" id="compatibilityResult"></div>
+                </div>
+                
+                <div class="btn-group">
+                    <button type="button" class="btn btn-outline" onclick="checkCompatibility()">🔍 Проверить совместимость</button>
+                    <button type="button" class="btn btn-excel" onclick="exportToExcel()">📊 Экспорт в Excel</button>
+                    <button type="button" class="btn btn-clear" onclick="clearBuild()">🗑️ Очистить сборку</button>
+                    {% if current_user.is_authenticated %}
+                        <button type="button" class="btn btn-primary" onclick="saveBuild()">💾 Сохранить сборку</button>
+                    {% else %}
+                        <div class="login-hint">
+                            📝 <a href="/login">Войдите</a>, чтобы сохранить сборку
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <input type="hidden" id="cpu_id">
+                <input type="hidden" id="motherboard_id">
+                <input type="hidden" id="ram_id">
+                <input type="hidden" id="gpu_id">
+                <input type="hidden" id="psu_id">
+                <input type="hidden" id="storage_id">
+                <input type="hidden" id="case_id">
+                <input type="hidden" id="cooler_id">
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>© 2026 Компьютерный Мир — Собери ПК своей мечты</p>
+    </div>
+    
+    <script>
+        let allOptions = {
+            cpu: [], motherboard: [], ram: [], gpu: [], psu: [], storage: [], case: [], cooler: []
+        };
+        
+        function saveAllOptions() {
+            const selects = ['cpu', 'motherboard', 'ram', 'gpu', 'psu', 'storage', 'case', 'cooler'];
+            selects.forEach(id => {
+                const select = document.getElementById(id);
+                if (select) {
+                    const options = [];
+                    for (let i = 0; i < select.options.length; i++) {
+                        const opt = select.options[i];
+                        options.push({
+                            value: opt.value,
+                            text: opt.text,
+                            price: opt.getAttribute('data-price')
+                        });
+                    }
+                    allOptions[id] = options;
+                }
+            });
+        }
+        
+        function restoreAllOptions() {
+            const selects = ['cpu', 'motherboard', 'ram', 'gpu', 'psu', 'storage', 'case', 'cooler'];
+            selects.forEach(id => {
+                const select = document.getElementById(id);
+                if (select && allOptions[id].length > 0) {
+                    const currentValue = select.value;
+                    select.innerHTML = '';
+                    allOptions[id].forEach(opt => {
+                        const option = document.createElement('option');
+                        option.value = opt.value;
+                        option.text = opt.text;
+                        if (opt.price) option.setAttribute('data-price', opt.price);
+                        select.appendChild(option);
+                    });
+                    if (currentValue) select.value = currentValue;
+                }
+            });
+        }
+        
+        function updateSelectOptions(selectId, allowedIds, originalOptions) {
+            const select = document.getElementById(selectId);
+            if (!select || !originalOptions || originalOptions.length === 0) return;
+            
+            const currentValue = select.value;
+            select.innerHTML = '<option value="">Выберите</option>';
+            
+            originalOptions.forEach(opt => {
+                if (allowedIds.includes(parseInt(opt.value))) {
+                    const option = document.createElement('option');
+                    option.value = opt.value;
+                    option.text = opt.text;
+                    if (opt.price) option.setAttribute('data-price', opt.price);
+                    select.appendChild(option);
+                }
+            });
+            
+            let valueExists = false;
+            for (let i = 0; i < select.options.length; i++) {
+                if (select.options[i].value == currentValue) {
+                    valueExists = true;
+                    break;
+                }
+            }
+            
+            select.value = valueExists ? currentValue : '';
+        }
+        
+        async function filterCompatible() {
+            const cpuId = document.getElementById('cpu').value || null;
+            const motherboardId = document.getElementById('motherboard').value || null;
+            const gpuId = document.getElementById('gpu').value || null;
+            const psuId = document.getElementById('psu').value || null;
+            const caseId = document.getElementById('case').value || null;
+            
+            if (!cpuId && !motherboardId && !gpuId && !psuId && !caseId) {
+                restoreAllOptions();
+                updateSelection();
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/filter_options', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        cpu_id: cpuId,
+                        motherboard_id: motherboardId,
+                        gpu_id: gpuId,
+                        psu_id: psuId,
+                        case_id: caseId
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.cpus && data.cpus.length > 0) updateSelectOptions('cpu', data.cpus, allOptions.cpu);
+                if (data.motherboards && data.motherboards.length > 0) updateSelectOptions('motherboard', data.motherboards, allOptions.motherboard);
+                if (data.rams && data.rams.length > 0) updateSelectOptions('ram', data.rams, allOptions.ram);
+                if (data.gpus && data.gpus.length > 0) updateSelectOptions('gpu', data.gpus, allOptions.gpu);
+                if (data.psus && data.psus.length > 0) updateSelectOptions('psu', data.psus, allOptions.psu);
+                if (data.cases && data.cases.length > 0) updateSelectOptions('case', data.cases, allOptions.case);
+                if (data.coolers && data.coolers.length > 0) updateSelectOptions('cooler', data.coolers, allOptions.cooler);
+                
+                updateSelection();
+                
+            } catch (error) {
+                console.error('Filter error:', error);
+                restoreAllOptions();
+                updateSelection();
+            }
+        }
+        
+        function updateSelection() {
+            const components = ['cpu', 'motherboard', 'ram', 'gpu', 'psu', 'storage', 'case', 'cooler'];
+            let total = 0;
+            
+            components.forEach(comp => {
+                const select = document.getElementById(comp);
+                const selected = select.options[select.selectedIndex];
+                const priceSpan = document.getElementById(comp + 'Price');
+                const hiddenInput = document.getElementById(comp + '_id');
+                
+                if (selected && selected.value) {
+                    const price = parseInt(selected.getAttribute('data-price')) || 0;
+                    priceSpan.innerHTML = price + ' ₽';
+                    if (hiddenInput) hiddenInput.value = selected.value;
+                    total += price;
+                } else {
+                    priceSpan.innerHTML = '—';
+                    if (hiddenInput) hiddenInput.value = '';
+                }
+            });
+            
+            document.getElementById('totalPrice').innerHTML = total.toLocaleString() + ' ₽';
+            document.getElementById('compatibilityBlock').style.display = 'none';
+        }
+        
+        function checkCompatibility() {
+            const required = ['cpu', 'motherboard', 'ram', 'gpu', 'psu', 'storage', 'case'];
+            const missing = [];
+            
+            for (let comp of required) {
+                const val = document.getElementById(comp).value;
+                if (!val) missing.push(comp);
+            }
+            
+            if (missing.length > 0) {
+                const compNames = {
+                    'cpu': 'процессор',
+                    'motherboard': 'материнскую плату',
+                    'ram': 'ОЗУ',
+                    'gpu': 'видеокарту',
+                    'psu': 'блок питания',
+                    'storage': 'накопитель',
+                    'case': 'корпус'
+                };
+                alert('⚠️ Для проверки совместимости выберите:\n' + missing.map(m => '• ' + compNames[m]).join('\n'));
+                return;
+            }
+            
+            const data = {
+                cpu_id: document.getElementById('cpu_id').value || null,
+                motherboard_id: document.getElementById('motherboard_id').value || null,
+                ram_id: document.getElementById('ram_id').value || null,
+                gpu_id: document.getElementById('gpu_id').value || null,
+                psu_id: document.getElementById('psu_id').value || null,
+                storage_id: document.getElementById('storage_id').value || null,
+                case_id: document.getElementById('case_id').value || null,
+                cooler_id: document.getElementById('cooler_id').value || null
+            };
+            
+            fetch('/check_compatibility_ajax', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            })
+            .then(res => res.json())
+            .then(data => {
+                const resultDiv = document.getElementById('compatibilityResult');
+                const block = document.getElementById('compatibilityBlock');
+                
+                if (data.issues && data.issues.length > 0) {
+                    resultDiv.innerHTML = '<ul>' + data.issues.map(issue => `<li>⚠️ ${issue}</li>`).join('') + '</ul>';
+                    block.style.display = 'block';
+                    block.style.borderLeftColor = '#e74c3c';
+                } else {
+                    resultDiv.innerHTML = '<div class="compatibility-success">✅ Все компоненты совместимы!</div>';
+                    block.style.display = 'block';
+                    block.style.borderLeftColor = '#27ae60';
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Ошибка при проверке совместимости');
+            });
+        }
+        
+        async function exportToExcel() {
+            const data = {
+                cpu_id: document.getElementById('cpu_id').value || null,
+                motherboard_id: document.getElementById('motherboard_id').value || null,
+                ram_id: document.getElementById('ram_id').value || null,
+                gpu_id: document.getElementById('gpu_id').value || null,
+                psu_id: document.getElementById('psu_id').value || null,
+                storage_id: document.getElementById('storage_id').value || null,
+                case_id: document.getElementById('case_id').value || null,
+                cooler_id: document.getElementById('cooler_id').value || null
+            };
+            
+            const hasComponents = Object.values(data).some(id => id !== null && id !== '');
+            
+            if (!hasComponents) {
+                alert('⚠️ Нет выбранных компонентов для экспорта');
+                return;
+            }
+            
+            try {
+                const response = await fetch('/export_current_excel', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                
+                if (response.ok) {
+                    const blob = await response.blob();
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `current_build_${new Date().toISOString().slice(0,19).replace(/:/g, '-')}.xlsx`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                    showToast('✅ Отчёт успешно сформирован');
+                } else {
+                    alert('❌ Ошибка при формировании отчёта');
+                }
+            } catch (error) {
+                console.error('Export error:', error);
+                alert('❌ Ошибка при экспорте');
+            }
+        }
+        
+        function saveBuild() {
+            const buildName = prompt("Введите название сборки:", "Моя сборка");
+            if (!buildName) return;
+            
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = '/save_build';
+            
+            const fields = ['cpu_id', 'motherboard_id', 'ram_id', 'gpu_id', 'psu_id', 'storage_id', 'case_id', 'cooler_id'];
+            fields.forEach(field => {
+                const input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = field;
+                input.value = document.getElementById(field).value;
+                form.appendChild(input);
+            });
+            
+            const nameInput = document.createElement('input');
+            nameInput.type = 'hidden';
+            nameInput.name = 'build_name';
+            nameInput.value = buildName;
+            form.appendChild(nameInput);
+            
+            document.body.appendChild(form);
+            form.submit();
+        }
+        
+        function clearBuild() {
+            if (confirm('Очистить все выбранные компоненты?')) {
+                const selects = ['cpu', 'motherboard', 'ram', 'gpu', 'psu', 'storage', 'case', 'cooler'];
+                selects.forEach(id => {
+                    const select = document.getElementById(id);
+                    if (select) {
+                        select.value = '';
+                    }
+                });
+                updateSelection();
+                filterCompatible();
+                showToast('✅ Сборка очищена');
+            }
+        }
+        
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.style.cssText = 'position:fixed;bottom:20px;right:20px;background:#27ae60;color:white;padding:12px 20px;border-radius:12px;z-index:1000;animation:fadeIn 0.3s;';
+            toast.innerHTML = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+        
+        function loadFromSession() {
+            fetch('/get_configurator_items')
+                .then(res => res.json())
+                .then(data => {
+                    if (data.items) {
+                        const categoryMap = {
+                            'cpu': 'cpu', 'motherboard': 'motherboard', 'ram': 'ram',
+                            'gpu': 'gpu', 'psu': 'psu', 'storage': 'storage',
+                            'case': 'case', 'cooler': 'cooler'
+                        };
+                        for (const [cat, itemId] of Object.entries(data.items)) {
+                            const selectId = categoryMap[cat];
+                            if (selectId) {
+                                const select = document.getElementById(selectId);
+                                if (select) select.value = itemId;
+                            }
+                        }
+                        updateSelection();
+                        setTimeout(() => filterCompatible(), 100);
+                    }
+                });
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            saveAllOptions();
+            updateSelection();
+            loadFromSession();
+        });
+    </script>
+</body>
+</html>

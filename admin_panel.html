@@ -1,0 +1,248 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель — Компьютерный Мир</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            color: #fff;
+        }
+        
+        .header {
+            background: rgba(15, 12, 41, 0.8);
+            backdrop-filter: blur(12px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, #fdbb4d, #ff6b6b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .nav a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            margin: 0 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+        
+        .nav a:hover {
+            background: rgba(253, 187, 77, 0.2);
+            color: #fdbb4d;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+        
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #fff, #fdbb4d);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 2rem;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 1rem;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #fdbb4d;
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.6);
+        }
+        
+        .admin-menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .admin-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 1rem;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: 0.3s;
+        }
+        
+        .admin-card:hover {
+            border-color: #fdbb4d;
+            transform: translateY(-3px);
+        }
+        
+        .admin-card h3 {
+            color: #fdbb4d;
+            margin-bottom: 0.5rem;
+        }
+        
+        .admin-card .count {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0.5rem 0;
+        }
+        
+        .admin-buttons {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-top: 0.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 0.8rem;
+            transition: 0.3s;
+        }
+        
+        .btn-add {
+            background: #27ae60;
+            color: white;
+        }
+        
+        .btn-edit {
+            background: #3498db;
+            color: white;
+        }
+        
+        .btn-users {
+            background: #9b59b6;
+            color: white;
+        }
+        
+        .btn-add:hover, .btn-edit:hover, .btn-users:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 2rem;
+            color: rgba(255,255,255,0.4);
+        }
+        
+        @media (max-width: 768px) {
+            .admin-menu { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">🖥️ Компьютерный Мир</div>
+       <div class="nav">
+    <a href="/">🏠 Конфигуратор</a>
+    <a href="/catalog">📦 Каталог</a>
+    <a href="/profile">📦 Мои сборки</a>
+    <a href="/admin">👑 Админ-панель</a>
+    <a href="/logout">🚪 Выйти</a>
+</div>
+    </header>
+    
+    <div class="container">
+        <h1>👑 Админ-панель</h1>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">{{ cpu_count }}</div>
+                <div class="stat-label">Процессоры</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ mb_count }}</div>
+                <div class="stat-label">Материнские платы</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ ram_count }}</div>
+                <div class="stat-label">ОЗУ</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ gpu_count }}</div>
+                <div class="stat-label">Видеокарты</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ psu_count }}</div>
+                <div class="stat-label">Блоки питания</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ storage_count }}</div>
+                <div class="stat-label">Накопители</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ case_count }}</div>
+                <div class="stat-label">Корпуса</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ cooler_count }}</div>
+                <div class="stat-label">Кулеры</div>
+            </div>
+        </div>
+        
+        <div class="admin-menu">
+            {% for cat, name in [('cpu','Процессоры'), ('motherboard','Материнские платы'), ('ram','ОЗУ'), ('gpu','Видеокарты'), ('psu','Блоки питания'), ('storage','Накопители'), ('case','Корпуса'), ('cooler','Кулеры')] %}
+            <div class="admin-card">
+                <h3>🔧 {{ name }}</h3>
+                <div class="admin-buttons">
+                    <a href="/admin/add/{{ cat }}" class="btn btn-add">➕ Добавить</a>
+                    <a href="/admin/list/{{ cat }}" class="btn btn-edit">✏️ Редактировать</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        {% if current_user.username == 'admin' %}
+        <div style="margin-top: 2rem; text-align: center;">
+            <a href="/admin/users" class="btn btn-users" style="padding: 12px 24px; font-size: 1rem;">👥 Управление пользователями</a>
+        </div>
+        {% endif %}
+    </div>
+    
+    <div class="footer">
+        <p>© 2026 Компьютерный Мир — Администрирование</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,262 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Выбор сборок для сравнения — Компьютерный Мир</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            color: #fff;
+        }
+        
+        .header {
+            background: rgba(15, 12, 41, 0.8);
+            backdrop-filter: blur(12px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, #fdbb4d, #ff6b6b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .nav a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            margin: 0 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+        
+        .nav a:hover {
+            background: rgba(253, 187, 77, 0.2);
+            color: #fdbb4d;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+        
+        .compare-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 28px;
+            padding: 2rem;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: #fdbb4d;
+            font-size: 1.8rem;
+        }
+        
+        .builds-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .build-item {
+            background: rgba(0,0,0,0.3);
+            border-radius: 16px;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .build-item:hover {
+            border-color: #fdbb4d;
+            transform: translateX(5px);
+        }
+        
+        .build-item.selected {
+            border-color: #27ae60;
+            background: rgba(39,174,96,0.1);
+        }
+        
+        .build-checkbox {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            accent-color: #fdbb4d;
+        }
+        
+        .build-info {
+            flex: 1;
+        }
+        
+        .build-name {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #fdbb4d;
+        }
+        
+        .build-price {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.6);
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+        
+        .btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #fdbb4d, #ff6b6b);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 20px rgba(253, 187, 77, 0.4);
+        }
+        
+        .btn-secondary {
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        
+        .selected-count {
+            text-align: center;
+            margin-bottom: 1rem;
+            color: rgba(255,255,255,0.6);
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 2rem;
+            color: rgba(255,255,255,0.4);
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">🖥️ Компьютерный Мир</div>
+        <div class="nav">
+            <a href="/">🏠 Конфигуратор</a>
+            <a href="/catalog">📦 Каталог</a>
+            <a href="/profile">📦 Мои сборки</a>
+            {% if current_user.is_admin %}
+                <a href="/admin">👑 Админ-панель</a>
+            {% endif %}
+            <a href="/logout">🚪 Выйти</a>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="compare-card">
+            <h1>📊 Сравнение сборок</h1>
+            <p style="text-align: center; margin-bottom: 1.5rem; color: rgba(255,255,255,0.6);">
+                Выберите 2 сборки для сравнения
+            </p>
+            
+            <form method="POST" id="compareForm">
+                <div class="builds-list">
+                    {% for build in builds %}
+                    <div class="build-item" onclick="toggleBuild(this, {{ build.id }})">
+                        <input type="checkbox" name="build_ids" value="{{ build.id }}" class="build-checkbox" onclick="event.stopPropagation()">
+                        <div class="build-info">
+                            <div class="build-name">{{ build.name }}</div>
+                            <div class="build-price">{{ build.total_price }} ₽ | {{ build.created_at.strftime('%d.%m.%Y') }}</div>
+                        </div>
+                    </div>
+                    {% else %}
+                    <p style="text-align: center;">У вас пока нет сохранённых сборок</p>
+                    {% endfor %}
+                </div>
+                
+                <div class="selected-count" id="selectedCount">Выбрано: 0</div>
+                
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-primary" id="compareBtn" disabled>📊 Сравнить</button>
+                    <a href="/profile" class="btn btn-secondary">← Назад</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>© 2026 Компьютерный Мир — Собери ПК своей мечты</p>
+    </div>
+    
+    <script>
+        const checkboxes = document.querySelectorAll('input[name="build_ids"]');
+        const compareBtn = document.getElementById('compareBtn');
+        const selectedCountSpan = document.getElementById('selectedCount');
+        
+        function updateSelectedCount() {
+            const selected = Array.from(checkboxes).filter(cb => cb.checked);
+            selectedCountSpan.innerText = `Выбрано: ${selected.length}`;
+            compareBtn.disabled = selected.length !== 2;
+        }
+        
+        function toggleBuild(element, buildId) {
+            const checkbox = element.querySelector('input[type="checkbox"]');
+            checkbox.checked = !checkbox.checked;
+            
+            if (checkbox.checked) {
+                element.classList.add('selected');
+            } else {
+                element.classList.remove('selected');
+            }
+            
+            updateSelectedCount();
+        }
+        
+        checkboxes.forEach(cb => {
+            cb.addEventListener('change', function() {
+                const parent = this.closest('.build-item');
+                if (this.checked) {
+                    parent.classList.add('selected');
+                } else {
+                    parent.classList.remove('selected');
+                }
+                updateSelectedCount();
+            });
+        });
+        
+        updateSelectedCount();
+    </script>
+</body>
+</html>

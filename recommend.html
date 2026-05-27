@@ -1,0 +1,50 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<style>
+    .recommend-form { max-width: 500px; margin: 0 auto; padding: 20px; background: #f8f9fa; border-radius: 10px; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; font-weight: bold; margin-bottom: 8px; color: #333; }
+    .form-group input, .form-group select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 16px; }
+    .submit-btn { background: #007bff; color: white; padding: 12px 30px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; width: 100%; }
+    .submit-btn:hover { background: #0056b3; }
+    .tips { margin-top: 30px; padding: 20px; background: #e9ecef; border-radius: 10px; }
+    .tips h3 { margin-top: 0; color: #333; }
+    .tips ul { margin: 0; padding-left: 20px; }
+    .tips li { margin: 10px 0; }
+    h2 { text-align: center; color: #333; }
+</style>
+
+<h2>🎯 Рекомендация сборки под бюджет</h2>
+
+<div class="recommend-form">
+    <form method="POST">
+        <div class="form-group">
+            <label>💰 Ваш бюджет (₽):</label>
+            <input type="number" name="budget" required min="20000" step="5000" placeholder="Например: 50000">
+        </div>
+        
+        <div class="form-group">
+            <label>🎯 Цель использования:</label>
+            <select name="purpose">
+                <option value="gaming">🎮 Игровой ПК (акцент на видеокарту)</option>
+                <option value="work">💼 Рабочая станция (акцент на процессор)</option>
+                <option value="universal">🔄 Универсальный ПК (сбалансированный)</option>
+            </select>
+        </div>
+        
+        <button type="submit" class="submit-btn">🔍 Подобрать сборку</button>
+    </form>
+</div>
+
+<div class="tips">
+    <h3>💡 Советы по выбору бюджета:</h3>
+    <ul>
+        <li><strong>20 000 - 35 000 ₽</strong> — Офисный ПК, просмотр видео, простые игры</li>
+        <li><strong>35 000 - 60 000 ₽</strong> — Игровой ПК начального уровня (1080p, средние настройки)</li>
+        <li><strong>60 000 - 90 000 ₽</strong> — Игровой ПК среднего уровня (1080p, высокие настройки)</li>
+        <li><strong>90 000 - 130 000 ₽</strong> — Игровой ПК высокого уровня (1440p, ультра настройки)</li>
+        <li><strong>130 000+ ₽</strong> — Топовая сборка для 4K-игр или профессиональной работы</li>
+    </ul>
+    <p style="margin-top: 15px; color: #666;">⚠️ Рекомендация учитывает только процессор, видеокарту и материнскую плату. Остальные компоненты (~30-40% бюджета) подберите самостоятельно.</p>
+</div>
+{% endblock %}
